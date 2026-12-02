@@ -42,11 +42,14 @@ const OLED_FONT: number[] = [
 ]
 
 let oledAddr = 0x3C
-let oledFb: Buffer = null
+let oledFb: number[] = []
 
 function oledEnsure(): void {
-    if (!oledFb) {
-        oledFb = pins.createBuffer(1024)
+    if (oledFb.length != 1024) {
+        oledFb = []
+        for (let i = 0; i < 1024; i++) {
+            oledFb.push(0)
+        }
     }
 }
 
@@ -180,7 +183,8 @@ namespace OLED {
      * @param y 纵坐标 0~63
      */
     //% block="点亮像素 x $x y $y"
-    //% x.min=0 x.max=127 y.min=0 y.max=63
+    //% x.min=0 x.max=127
+    //% y.min=0 y.max=63
     //% weight=60
     export function plot(x: number, y: number): void {
         oledEnsure()
@@ -197,7 +201,8 @@ namespace OLED {
      * @param y 纵坐标 0~63
      */
     //% block="熄灭像素 x $x y $y"
-    //% x.min=0 x.max=127 y.min=0 y.max=63
+    //% x.min=0 x.max=127
+    //% y.min=0 y.max=63
     //% weight=58
     export function unplot(x: number, y: number): void {
         oledEnsure()
