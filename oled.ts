@@ -59,7 +59,7 @@ function oledCmd(cmds: number[]): void {
     for (let i = 0; i < cmds.length; i++) {
         buf[i + 1] = cmds[i]
     }
-    pins.i2cWriteBuffer(buf, oledAddr)
+    pins.i2cWriteBuffer(oledAddr, buf)
 }
 
 function oledWritePage(pg: number): void {
@@ -69,7 +69,7 @@ function oledWritePage(pg: number): void {
     for (let i = 0; i < 128; i++) {
         buf[i + 1] = oledFb[pg * 128 + i]
     }
-    pins.i2cWriteBuffer(buf, oledAddr)
+    pins.i2cWriteBuffer(oledAddr, buf)
 }
 
 /**
