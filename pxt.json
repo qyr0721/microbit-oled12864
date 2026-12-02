@@ -1,6 +1,6 @@
 {
     "name": "microbit-oled12864",
-    "version": "1.0.1",
+    "version": "1.0.2",
     "description": "SSD1306 / SH1106 OLED 128x64 I2C display for micro:bit",
     "dependencies": {
         "core": "*"
@@ -12,9 +12,5 @@
     "testFiles": [
         "test.ts"
     ],
-    "public": true,
-    "supportedTargets": [
-        "microbit"
-    ],
-    "preferredEditor": "tsprj"
+    "public": true
 }
